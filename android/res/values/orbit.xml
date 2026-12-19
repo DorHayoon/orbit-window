@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name" translatable="false">Orbit Window</string>
+    <string name="webview_failure">Could not open the 3D view. Update Android System WebView and reopen Orbit Window.</string>
+    <string name="retry">Retry</string>
+    <style name="OrbitTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#030915</item>
+        <item name="android:colorAccent">#ADF4E7</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#030915</item>
+        <item name="android:navigationBarColor">#030915</item>
+    </style>
+</resources>

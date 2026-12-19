@@ -1,0 +1,51 @@
+Orbit Window
+Third-party software and model notices
+
+Web runtime
+===========
+
+Three.js 0.182.0
+Copyright © 2010–2025 three.js authors
+MIT license, reproduced in app/lib/three-LICENSE.txt.
+https://github.com/mrdoob/three.js/tree/r182
+
+Heebo variable font
+Copyright 2014 The Heebo Project Authors
+SIL Open Font License 1.1, reproduced in app/lib/heebo-LICENSE.txt.
+Distributed through @fontsource-variable/heebo 5.3.1.
+https://github.com/OdedEzer/heebo
+
+Manrope variable font
+Copyright 2019 The Manrope Project Authors
+SIL Open Font License 1.1, reproduced in app/lib/manrope-LICENSE.txt.
+Distributed through @fontsource-variable/manrope 5.3.2.
+https://github.com/googlefonts/manrope
+
+Google MediaPipe Tasks Vision 0.10.32
+Google and MediaPipe contributors
+Apache License 2.0, reproduced in app/tracker/LICENSE-APACHE.txt.
+The SIMD WebAssembly runtime, loader and vision bundle are in
+app/tracker/assets. The vision bundle is named vision_bundle.js here.
+https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.32
+https://github.com/google-ai-edge/mediapipe
+
+Google MediaPipe Face Landmarker
+FP16 model bundle, revision 1
+Apache License 2.0, reproduced in app/tracker/LICENSE-APACHE.txt.
+The model is included as app/tracker/assets/face_landmarker.task.
+https://huggingface.co/litert-community/MediaPipe-FaceLandmarker
+https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+
+The Android package places web runtime files under assets/web/ in place of
+app/. Its native host uses the system WebView.
+
+Windows setup
+=============
+
+Nullsoft Scriptable Install System (NSIS) 3.13
+Copyright (C) 1999–2026 Contributors
+The installer uses the standard NSIS interface, language resources and
+plug-ins with zlib compression. These components use the zlib/libpng license.
+The compiler and its original notices are available from the NSIS project.
+https://nsis.sourceforge.io/License
+https://sourceforge.net/projects/nsis/files/NSIS%203/3.13/

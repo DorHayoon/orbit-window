@@ -1,0 +1,4 @@
+<resources>
+    <string name="webview_failure">לא ניתן לפתוח את תצוגת התלת־ממד. עדכנו את Android System WebView ופתחו מחדש את Orbit Window.</string>
+    <string name="retry">ניסיון נוסף</string>
+</resources>

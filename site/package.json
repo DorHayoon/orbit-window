@@ -1,0 +1,12 @@
+{
+  "name": "orbit-window-site",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node create.cjs"
+  },
+  "dependencies": {
+    "three": "0.182.0",
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030915">
+<script src="./language.js"></script>
+<link rel="icon" href="./favicon.ico">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./orbit-host.js"></script>
+<script type="module" src="./main.js"></script>
+<title>Orbit Window</title>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 5-3a.55.55 0 0 1 1 .5v9a.55.55 0 0 1-1 .5l-5-3"/></symbol>
+ <symbol id="camOff" viewBox="0 0 24 24"><path d="M3 3l18 18M7 5h6a3 3 0 0 1 3 3v4m0-2 6-3.5v10L16 13M2.7 6.5A3 3 0 0 0 2 8v8a3 3 0 0 0 3 3h8a3 3 0 0 0 2.8-2"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v4m11-5h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m6 0h4a1 1 0 0 0 1-1v-4"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+ <symbol id="controls" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+ <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+ <symbol id="touch" viewBox="0 0 24 24"><path d="M7 8a5 5 0 1 1 10 0M10 14V7a2 2 0 0 1 4 0v4l5 1a2 2 0 0 1 1 2l-1 6a2 2 0 0 1-2 2H9l-5-7a1.9 1.9 0 0 1 2.8-2.5l3.2 2.6"/></symbol>
+ <symbol id="mouse" viewBox="0 0 24 24"><rect x="5.2" y="2" width="13.6" height="20" rx="6.8"/><path d="M12 6v4"/></symbol>
+ <symbol id="wand" viewBox="0 0 24 24"><path d="M12 3c0 6 3 9 9 9-6 0-9 3-9 9 0-6-3-9-9-9 6 0 9-3 9-9Zm6.5-.5v4m-2-2h4"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.6" d="M8 6v12m8-12v12"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M7 5.5 18.5 12 7 18.5Z" fill="currentColor"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+</svg>
+<main>
+ <canvas id="world" aria-label="סביבת תלת־ממד עם פרספקטיבה המשתנה לפי נקודת המבט"></canvas>
+ <div id="fade" aria-hidden="true"></div>
+ <div class="hud" id="hud">
+  <header>
+   <div class="tools">
+    <button type="button" id="cam" class="pill"><svg><use href="#camera"/></svg><span>הפעלת מצלמה</span></button>
+    <button type="button" id="adjust" class="round" aria-expanded="false" aria-controls="panel" aria-label="הגדרות תצוגה" title="הגדרות תצוגה"><svg><use href="#controls"/></svg></button>
+    <button type="button" id="full" class="round" title="מסך מלא (F)" aria-label="מסך מלא"><svg><use href="#expand"/></svg></button>
+   </div>
+   <div class="signature" dir="ltr">
+    <div class="brand" aria-label="Orbit">
+     <svg viewBox="0 0 48 40" aria-hidden="true"><ellipse cx="24" cy="20" rx="23" ry="9.5" transform="rotate(-34 24 20)" stroke-width="2.2"/><circle cx="24" cy="20" r="14.2" stroke-width="2.2"/><circle cx="38.4" cy="7.4" r="4.25" stroke="#091322" stroke-width="1.5" fill="var(--accent)"/></svg>
+     <span>ORBIT</span>
+    </div>
+    <div class="status"><i></i><span id="mode" role="status" dir="auto">מצב הדגמה</span></div>
+   </div>
+  </header>
+  <footer>
+   <div class="inputMethod">
+    <div id="mirror"><video id="webcam" muted playsinline aria-label="תצוגה מקדימה של המצלמה"></video><i></i></div>
+    <button type="button" class="pill" id="source" title="מעבר בין הדגמה לשליטה בעכבר (M)"><svg><use href="#mouse"/></svg><span>שליטה בעכבר</span></button>
+    <button type="button" class="pill" id="center" hidden title="מרכוז מחדש (C)"><svg><use href="#aim"/></svg><span>מרכוז מחדש</span></button>
+   </div>
+   <nav aria-label="בחירת סצנה">
+    <button type="button" class="tile" aria-label="קשר הזהב" aria-pressed="true" data-tip="קשר הזהב" style="--thumb: url('./lib/knot.webp')"></button>
+    <button type="button" class="tile" aria-label="טבעות שבתאי" aria-pressed="false" data-tip="טבעות שבתאי" style="--thumb: url('./lib/rings.webp')"></button>
+    <button type="button" class="tile" aria-label="במעמקים" aria-pressed="false" data-tip="במעמקים" style="--thumb: url('./lib/tide.webp')"></button>
+   </nav>
+   <div class="playing" dir="ltr">
+    <button type="button" id="motion" class="round" aria-label="השהיית התנועה" title="השהיית התנועה (רווח)"><svg><use href="#pause"/></svg></button>
+    <span id="current" dir="auto" aria-live="polite">קשר הזהב</span>
+   </div>
+  </footer>
+ </div>
+ <aside id="panel" class="panel" hidden aria-labelledby="ptitle">
+   <div class="headline"><h1 id="ptitle">הגדרות תצוגה</h1><button id="dismiss" aria-label="סגירת הגדרות"><svg><use href="#close"/></svg></button></div>
+   <label class="locale" for="language"><span data-word="language"></span>
+     <select id="language"><option value="auto" data-word="system"></option><option value="en" lang="en">English</option><option value="he" lang="he">עברית</option></select>
+   </label>
+   <p id="guide"></p>
+   <label for="sensitivity"><span data-word="sensitivity"></span><output id="sValue" for="sensitivity"></output></label>
+   <input type="range" id="sensitivity" min="50" max="220" step="5" dir="ltr">
+   <label for="distance"><span data-word="distance"></span><output id="dValue" for="distance"></output></label>
+   <input type="range" id="distance" min="40" max="140" step="5" dir="ltr">
+   <label for="height"><span id="displayLabel"></span><output id="hValue" for="height"></output></label>
+   <input type="range" id="height" min="18" max="90" step="1" dir="ltr">
+   <label class="check" for="preview"><span data-word="preview"></span><input id="preview" type="checkbox"></label>
+   <div class="privacy"><svg><use href="#lock"/></svg><div><span data-word="private"></span>
+     <details id="privacy"><summary data-word="details"></summary>
+       <p data-word="processing"></p><p data-word="local"></p><p data-word="licenses"></p>
+       <details data-file="tracker/LICENSE-APACHE.txt"><summary dir="ltr">MediaPipe + Face Landmarker · Apache 2.0</summary><pre dir="ltr" lang="en"></pre></details>
+       <details data-file="lib/three-LICENSE.txt"><summary dir="ltr">Three.js · MIT</summary><pre dir="ltr" lang="en"></pre></details>
+       <details data-file="lib/heebo-LICENSE.txt"><summary dir="ltr">Heebo · OFL 1.1</summary><pre dir="ltr" lang="en"></pre></details>
+       <details data-file="lib/manrope-LICENSE.txt"><summary dir="ltr">Manrope · OFL 1.1</summary><pre dir="ltr" lang="en"></pre></details>
+     </details></div>
+   </div>
+   <div class="shortcuts"><kbd>C</kbd> <span data-word="shortcut"></span> <kbd>F</kbd> <span data-word="full"></span> <kbd>1–3</kbd> <span data-word="keys"></span></div>
+   <button type="button" id="reset" data-word="reset"></button>
+ </aside>
+ <div id="notice" role="status" hidden></div>
+ <div id="failure" role="alert" hidden></div>
+</main>
+</body>
+</html>

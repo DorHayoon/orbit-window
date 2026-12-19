@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04070d">
+<title>Orbit Window — Head-tracked 3D for Windows &amp; Android</title>
+<meta name="description" content="Turn a flat screen into a 3D window with your webcam. Download Orbit Window for Windows or Android, browse the source code or try the interactive Saturn preview.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.ico">
+<script>if(location.hash==='#he'||(!location.hash&&navigator.language.startsWith('he'))){document.documentElement.lang='he';document.documentElement.dir='rtl'}</script>
+<script src="orbit.min.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="brand" viewBox="0 0 48 40"><ellipse cx="24" cy="20" rx="23" ry="9.5" transform="rotate(-34 24 20)" stroke-width="2.2"/><circle cx="24" cy="20" r="14.2" stroke-width="2.2"/><circle cx="38.4" cy="7.4" r="4.25" stroke="#091322" stroke-width="1.5" fill="#a1f8e8"/></symbol>
+ <symbol id="playIcon" viewBox="0 0 24 24"><path d="M7 5.5 18.5 12 7 18.5Z" fill="currentColor"/></symbol>
+ <symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="3.6" d="M8 6v12m8-12v12"/></symbol>
+ <symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="13" rx="2.3"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-9A1.5 1.5 0 0 0 3 4v10A1.5 1.5 0 0 0 4.5 15.5H5"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+</svg>
+<header class="wrap">
+ <a href="#" class="logo" dir="ltr" aria-label="Orbit Window"><svg><use href="#brand"/></svg><b>ORBIT</b><span>WINDOW</span></a>
+ <nav><a href="#install" class="doc"><span lang="en">Installation</span><span lang="he">התקנה</span></a>
+ <a id="source" href="https://github.com/DorHayoon/orbit-window" target="_blank" rel="noopener"><span lang="en">Source code</span><span lang="he">קוד המקור</span><svg><use href="#ext"/></svg></a>
+ <button id="lang"><svg><use href="#globe"/></svg><span lang="en">עברית</span><span lang="he">English</span></button></nav>
+</header>
+<main>
+<section id="hero">
+ <div id="space" role="group" aria-label="Saturn, interactive 3D preview"><canvas id="sky" aria-hidden="true"></canvas>
+ <div class="caption"><button hidden id="motion" aria-label="Pause or resume animation"><svg><use href="#pauseIcon"/></svg></button><span class="hint"><span lang="en">Move your pointer to look around</span><span lang="he">הזיזו את הסמן כדי לשנות את הזווית</span></span><span class="touch"><span lang="en">Drag to look around</span><span lang="he">גררו כדי לשנות את הזווית</span></span></div></div>
+ <div class="wrap body"><div class="copy">
+  <h1 lang="en">Your screen is flat.<br><em>Until you move.</em></h1>
+  <h1 lang="he">המסך שלכם שטוח.<br><em>עד שאתם זזים.</em></h1>
+  <p lang="en">Turn your screen into a 3D window. Lean left, right or closer and the view follows your head, using your webcam or phone camera.</p>
+  <p lang="he">Orbit Window הופכת את המסך לחלון תלת־ממדי. זוזו הצידה או התקרבו, ומצלמת המחשב או הטלפון תתאים את זווית התצוגה לתנועת הראש שלכם.</p>
+  <div class="cta"><a id="download" title="Windows · .exe" href="https://github.com/DorHayoon/orbit-window/releases/download/v1.0.0/OrbitWindow-Setup-1.0.0.exe" download>
+  <svg viewBox="0 0 24 24" fill="currentColor" style="stroke:none"><path d="M1 2h10v9H1zm11.6 0H23v9H12.6zM1 12.6h10V22H1zm11.6 0H23V22H12.6Z"/></svg>
+  <span lang="en">Download now</span><span lang="he">הורדה ל־Windows</span></a>
+  <a id="apk" href="https://github.com/DorHayoon/orbit-window/releases/download/v1.0.0/OrbitWindow-1.0.0.apk" download>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17.8a10 10 0 0 1 20 0H2Z" fill="currentColor" stroke="none"/><path d="M7.3 9.5 4.9 5.4M16.7 9.5l2.4-4.1"/><g stroke="none" fill="#0b171d"><circle cx="7.5" cy="13.7" r="1"/><circle cx="16.5" cy="13.7" r="1"/></g></svg>
+   <span lang="en">Android APK</span><span lang="he">הורדה ל־Android</span></a></div>
+  <div class="build" dir="ltr">v1.0.0 &nbsp; · &nbsp; Windows 10 / 11 &nbsp; · &nbsp; Android 8+</div>
+  <a class="watch" href="https://www.youtube.com/shorts/VPNREOyp3fU" target="_blank" rel="noopener"><svg><use href="#playIcon"/></svg><span lang="en">Watch the film · 0:24</span><span lang="he">לצפייה בסרטון · <bdi>0:24</bdi></span></a>
+ </div></div>
+</section>
+<section id="install" class="wrap">
+ <div class="installTop"><div class="setup">
+  <h2 lang="en">Install on Windows</h2><h2 lang="he">התקנה ב־Windows</h2>
+  <p lang="en">Open the downloaded installer (10.5 MiB) or run this command in PowerShell from your download folder. It installs for your Windows account.</p>
+  <p lang="he">פתחו את המתקין שהורדתם (10.5 MiB) או הריצו את הפקודה ב־PowerShell מתוך התיקייה שאליה הורדתם אותו. ההתקנה היא למשתמש הנוכחי בלבד.</p>
+ </div>
+ <div class="terminal"><div class="termHead" dir="ltr"><span>PowerShell</span><button id="copy"><svg><use href="#copyIcon"/></svg><span lang="en">Copy</span><span lang="he">העתקה</span></button></div>
+  <div class="command" dir="ltr"><span aria-hidden="true">›</span><code id="cmd">.\OrbitWindow-Setup-1.0.0.exe /S</code></div>
+ </div></div>
+ <div class="follow">
+ <section><h3 lang="en">Your first look</h3><h3 lang="he">מבט ראשון</h3>
+ <p lang="en">Use Chrome or Edge with WebGL 2. Open Orbit Window from Start. Sit facing the center of your monitor, choose <b>Start camera</b> and allow access. Lean sideways to see behind the gold knot. Press <kbd>C</kbd> to recenter and <kbd>F</kbd> for full screen.</p>
+ <p lang="he">נדרש Chrome או Edge עם WebGL 2. פתחו את Orbit Window מתפריט ההתחלה. שבו מול מרכז המסך, לחצו על <b>הפעלת מצלמה</b> ואשרו גישה. זוזו הצידה כדי לראות מה מסתתר מאחורי קשר הזהב. <kbd>C</kbd> למרכוז מחדש ו־<kbd>F</kbd> למסך מלא.</p></section>
+ <section><h3 lang="en">Install on Android</h3><h3 lang="he">התקנה ב־Android</h3>
+ <p lang="en">Open the signed APK (10.2 MiB) on your phone. This is a direct download outside Google Play. Check the source before allowing an install. Use an up-to-date Android System WebView with WebGL 2. To try it without a camera, drag to look around and pinch to zoom.</p>
+ <p lang="he">פתחו בטלפון את קובץ ה־APK החתום (10.2 MiB). זו הורדה ישירה מחוץ ל־Google Play. ודאו מה מקור הקובץ לפני אישור ההתקנה. נדרש Android System WebView עדכני עם WebGL 2. בלי מצלמה אפשר לגרור כדי לשנות זווית ולצבוט כדי להתקרב או להתרחק.</p></section>
+ </div>
+ <details><summary><span lang="en">Verify your download · SHA-256</span><span lang="he">אימות קובצי ההורדה · SHA-256</span></summary>
+ <p lang="en">The Windows installer has no publisher signature. The Android APK is signed. On Windows, open PowerShell in the download folder and compare the matching SHA-256 value before installing.</p><p lang="he">המתקין ל־Windows אינו חתום בחתימת מפרסם. קובץ ה־APK לאנדרואיד חתום. במחשב עם Windows פתחו את PowerShell בתיקיית ההורדה והשוו את טביעת הקובץ המתאימה לפני ההתקנה.</p>
+ <code dir="ltr">Get-FileHash .\OrbitWindow-Setup-1.0.0.exe -Algorithm SHA256</code><code id="hash" dir="ltr"></code><br><code dir="ltr">Get-FileHash .\OrbitWindow-1.0.0.apk -Algorithm SHA256</code><code id="apkhash" dir="ltr"></code></details>
+</section>
+</main>
+<footer class="wrap"><span dir="ltr">Orbit Window &nbsp;©&nbsp; 2026</span>
+<a href="privacy.html" id="privacy"><span lang="en">Privacy &amp; camera use</span><span lang="he">פרטיות ושימוש במצלמה</span></a></footer>
+<script>
+const root=document.documentElement, $=id=>document.getElementById(id);
+function localize(){const he=root.lang==='he';root.dir=he?'rtl':'ltr';$('motion').setAttribute('aria-label',he?'השהיה או המשך תנועה':'Pause or resume animation');$('privacy').href='privacy.html#'+root.lang;document.title=he?'Orbit Window — הורדה ל־Windows ול־Android':'Orbit Window — Head-tracked 3D for Windows & Android'}
+$('lang').onclick=()=>{root.lang=root.lang==='he'?'en':'he';localize()};
+localize();
+$('copy').onclick=async()=>{
+ const s=$('cmd').textContent;
+ let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const r=document.createRange();r.selectNodeContents($('cmd'));getSelection().removeAllRanges();getSelection().addRange(r);ok=document.execCommand('copy')}
+ if(ok){let b=$('copy');b.querySelector('use').setAttribute('href','#check');b.querySelector('[lang=en]').textContent='Copied';b.querySelector('[lang=he]').textContent='הועתק';setTimeout(()=>{b.querySelector('use').setAttribute('href','#copyIcon');b.querySelector('[lang=en]').textContent='Copy';b.querySelector('[lang=he]').textContent='העתקה'},2100)}
+};
+
+</script>
+<script src="version.js"></script>
+</body></html>
+
+

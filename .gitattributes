@@ -1,0 +1,12 @@
+* -text
+*.js linguist-language=JavaScript
+app/lib/* linguist-vendored
+app/tracker/assets/* linguist-vendored
+docs/orbit.min.js linguist-generated
+*.png binary
+*.wasm binary
+*.task binary
+*.ico binary
+*.woff2 binary
+*.webp binary
+
